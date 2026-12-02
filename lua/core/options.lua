@@ -5,6 +5,8 @@ local system = vim.loop.os_uname().sysname
 
 -- Set the width of the line number column
 vim.opt.numberwidth = 5
+-- Set text column width
+vim.o.colorcolumn = "80"
 
 vim.opt.nu = true
 vim.opt.relativenumber = true
@@ -39,4 +41,3 @@ end
 -- configer make
 vim.g.dotnet_errors_only = true
 vim.g.dotnet_show_project_file = false
-
