@@ -11,6 +11,8 @@ opts = {
       "show_documentation",
       "hide_documentation",
     },
+    ["<C-u>"] = { "scroll_documentation_up", "fallback" },
+    ["<C-d>"] = { "scroll_documentation_down", "fallback" },
     ["<C-e>"] = { "hide", "fallback" },
 
     ["<CR>"] = { "select_and_accept", "fallback" },
