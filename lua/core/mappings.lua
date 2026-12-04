@@ -7,6 +7,24 @@ local map = vim.keymap.set
 -- override nvchad.mappings here
 require("core.mappings.init")
 
+local remaps = {
+  { 17, "<S-F" },
+  { 29, "<C-F" },
+  { 53, "<M-F" },
+}
+
+for _, values in ipairs(remaps) do
+  local start, prefix = values[1], values[2]
+  for i = 5, 12 do
+    map(
+      "n",
+      "<F" .. start + i - 5 .. ">",
+      prefix .. i .. ">",
+      { remap = true, silent = true, desc = "which_key_ignore" }
+    )
+  end
+end
+
 map("n", ";", ":", { desc = "CMD enter command mode" })
 map("i", { "jk", "kj" }, "<ESC>", { desc = "enter normal mode" })
 
