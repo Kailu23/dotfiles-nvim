@@ -3,7 +3,7 @@ return {
     -- Debug Framework
     "mfussenegger/nvim-dap",
     dependencies = {
-      "rcarriga/nvim-dap-ui",
+      "igorlfs/nvim-dap-view",
     },
     config = function()
       require "configs.nvim-dap"
@@ -13,13 +13,14 @@ return {
   { "nvim-neotest/nvim-nio" },
   {
     -- UI for debugging
-    "rcarriga/nvim-dap-ui",
+    "igorlfs/nvim-dap-view",
     dependencies = {
       "mfussenegger/nvim-dap",
       "nvim-neotest/nvim-nio",
     },
     config = function()
-      require "configs.nvim-dap-ui"
+        local config = require("configs.nvim-dap-view")
+      require("dap-view").setup(config)
     end,
   },
   {
