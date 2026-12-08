@@ -62,22 +62,13 @@ map(
 -- DAP UI mappings
 
 map("n", "<leader>du", function()
-  require("dapui").toggle()
+  dapView.toggle()
 end, vim.tbl_extend("force", opts, { desc = "DAP: Toggle UI" }))
 
 map({ "n", "v" }, "<leader>dw", function()
-  require("dapui").eval(nil, { enter = true })
+  dapView.add_expr()
 end, vim.tbl_extend("force", opts, { desc = "DAP: Add word under cursor to Watches" }))
 
-map(
-  { "n", "v" },
-  "Q",
-  function()
-    require("dapui").eval()
-  end,
-  vim.tbl_extend(
-    "force",
-    opts,
-    { desc = "DAP: Hover/eval a single value (opens a tiny window instead of expanding the full object)" }
-  )
-)
+map({"n", "v"}, "<leader>dh", function()
+    dapView.hover()
+end, vim.tbl_deep_extend("force", opts, { desc = "DAP: Hover"}))
