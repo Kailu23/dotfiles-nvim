@@ -1,4 +1,5 @@
 local dap = require "dap"
+local helpers = require "configs.helpers.dap"
 local system = vim.loop.os_uname().sysname
 local netcoredbg_path = ""
 local codelldb_path = ""
@@ -46,19 +47,23 @@ dap.configurations.cs = {
   },
 }
 
+local codelldb_launch = {
+  name = "Build and debug - codelldb",
+  type = "codelldb",
+  request = "launch",
+  program = helpers.buildAndPick,
+  cwd = "${workspaceFolder}",
+  stopOnEntry = false,
+  terminal = "integrated",
+}
+
+dap.configurations.c = { codelldb_launch }
+dap.configurations.cpp = { codelldb_launch }
 dap.configurations.rust = {
-  {
-    name = "Debug current file - codelldb",
-    type = "codelldb",
-    request = "launch",
-    program = function()
-      return vim.fn.expand "%:p:r"
-    end,
-    cwd = "${workspaceFolder}",
+  vim.tbl_extend("force", codelldb_launch, {
     sourceLanguages = { "rust" },
-    stopOnEntry = false,
     initCommands = {
       "settings set stop-disassembly-display never",
     },
-  },
+  }),
 }
