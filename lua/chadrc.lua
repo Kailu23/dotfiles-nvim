@@ -19,12 +19,12 @@ M.base46 = {
   },
 }
 
-M.lsp = { signature = false}
+M.lsp = { signature = false }
 
 M.ui = {
-    telescope = {
-        style = "bordered"
-    }
+  telescope = {
+    style = "bordered",
+  },
 }
 M.nvdash = { load_on_startup = true }
 -- M.ui = {
