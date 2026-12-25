@@ -1,7 +1,7 @@
 return {
-    "csharpier",
-    "prettier",
-    "sql-formatter",
-    "stylua",
-    "xmlformatter",
+  "csharpier",
+  "prettier",
+  "sql-formatter",
+  "stylua",
+  "xmlformatter",
 }

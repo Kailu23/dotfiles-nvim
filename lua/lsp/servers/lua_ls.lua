@@ -15,7 +15,7 @@ return {
           "/usr/share/nvim/runtime/lua",
           "/home/kailu/.local/share/nvim/lazy/ui/nvchad_types",
           "/home/kailu/.local/share/nvim/lazy/lazy.nvim/lua/lazy",
-          "${3rd}/luv/library"
+          "${3rd}/luv/library",
         },
       },
 

@@ -14,7 +14,7 @@ M.base_30 = {
   -- darker_black = "#2E32C1",
 
   -- black = "#020222", --  nvim bg
-  -- black = "#0e1147", --  nvim bg 
+  -- black = "#0e1147", --  nvim bg
 
   -- black = "#161636", --  nvim bg
   -- black2 = "#1A1A3A",
@@ -27,9 +27,6 @@ M.base_30 = {
   -- one_bg2 = "#0e1147",
   -- one_bg3 = "#0e1147",
 
-
-
-
   darker_black = "#0c0c2d",
   black = "#020222", --  nvim bg
   black2 = "#1A1A3A",
@@ -37,7 +34,7 @@ M.base_30 = {
   one_bg2 = "#202040",
   one_bg3 = "#2a2a4a",
 
-  grey = "#243CBF",    --line numbers
+  grey = "#243CBF", --line numbers
   grey_fg = "#243CBF", --comments
   grey_fg2 = "#4d4d6d",
   light_grey = "#5c5c7c",
@@ -125,4 +122,3 @@ M.type = "dark"
 M = require("base46").override_theme(M, "falcon-custom")
 
 return M
-

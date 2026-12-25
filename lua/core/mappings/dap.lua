@@ -1,8 +1,8 @@
 local map = vim.keymap.set
 local opts = { noremap = true, silent = true }
-local dap = require("dap")
-local persistentBreakpoints = require("persistent-breakpoints.api")
-local dapView = require("dap-view")
+local dap = require "dap"
+local persistentBreakpoints = require "persistent-breakpoints.api"
+local dapView = require "dap-view"
 
 map("n", "<F5>", function()
   dap.continue()
@@ -72,6 +72,6 @@ map({ "n", "v" }, "<leader>dw", function()
   dapView.add_expr()
 end, vim.tbl_extend("force", opts, { desc = "DAP: Add word under cursor to Watches" }))
 
-map({"n", "v"}, "<leader>dh", function()
-    dapView.hover()
-end, vim.tbl_deep_extend("force", opts, { desc = "DAP: Hover"}))
+map({ "n", "v" }, "<leader>dh", function()
+  dapView.hover()
+end, vim.tbl_deep_extend("force", opts, { desc = "DAP: Hover" }))

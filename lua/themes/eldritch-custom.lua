@@ -65,7 +65,7 @@ M.polish_hl = {
     PmenuSel = { bg = M.base_30.purple },
     CursorLine = { bg = M.base_30.dark_slate_gray },
     CursorLineNr = { fg = M.base_30.yellow },
-    LineNr = { fg = M.base_30.medium_orchid},
+    LineNr = { fg = M.base_30.medium_orchid },
     FoldColumn = { fg = M.base_30.purple },
     MatchWord = { bg = M.base_30.black2, fg = "NONE" },
     MatchBackground = { link = "MatchWord" },

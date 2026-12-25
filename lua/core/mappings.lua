@@ -5,7 +5,7 @@ local opts = { noremap = false, silent = true }
 
 local map = vim.keymap.set
 -- override nvchad.mappings here
-require("core.mappings.init")
+require "core.mappings.init"
 
 local remaps = {
   { 17, "<S-F" },

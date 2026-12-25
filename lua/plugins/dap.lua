@@ -19,7 +19,7 @@ return {
       "nvim-neotest/nvim-nio",
     },
     config = function()
-        local config = require("configs.nvim-dap-view")
+      local config = require "configs.nvim-dap-view"
       require("dap-view").setup(config)
     end,
   },

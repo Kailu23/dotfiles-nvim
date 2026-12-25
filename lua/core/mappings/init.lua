@@ -1,5 +1,5 @@
-require("core.mappings.compiler")
-require("core.mappings.dap")
-require("core.mappings.lsp")
-require("core.mappings.workspaces")
-require("core.mappings.inlay-hints")
+require "core.mappings.compiler"
+require "core.mappings.dap"
+require "core.mappings.lsp"
+require "core.mappings.workspaces"
+require "core.mappings.inlay-hints"
