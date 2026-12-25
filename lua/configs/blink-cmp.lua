@@ -30,6 +30,7 @@ opts = {
       window = {
         border = "rounded",
       },
+      auto_show = false,
     },
     keyword = {
       range = "full",

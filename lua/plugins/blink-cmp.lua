@@ -1,5 +1,6 @@
 return {
   "saghen/blink.cmp",
+  version = false,
   event = "BufEnter",
   dependencies = {
     "saghen/blink.lib",
@@ -11,6 +12,8 @@ return {
 
   ---@module 'blink.cmp'
   ---@type blink.cmp.Config
-  opts = require "configs.blink-cmp",
+  opts = function(_, opts)
+    return vim.tbl_deep_extend("force", opts, require "configs.blink-cmp")
+  end,
   opts_extend = { "sources.default" },
 }
