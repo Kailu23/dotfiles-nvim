@@ -39,4 +39,6 @@ map(
   "<CMD>lua vim.lsp.buf.code_action()<CR>",
   vim.tbl_extend("force", opts, { desc = "code action" })
 )
-map({ "n", "v" }, "grn", "<CMD>lua vim.lsp.buf.rename()<CR>", vim.tbl_extend("force", opts, { desc = "LSP Rename" }))
+map({ "n", "v" }, "grn", function()
+  require "nvchad.lsp.renamer"()
+end, vim.tbl_extend("force", opts, { desc = "LSP Rename" }))
