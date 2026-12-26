@@ -81,8 +81,17 @@ function M.buildAndPick()
     vim.cmd "copen"
     return dap.ABORT
   end
-  local path = guessProgram(prg) or vim.fn.input("Executable: ", vim.fn.getcwd() .. "/", "file")
-  return path ~= "" and path or dap.ABORT
+
+  local path = guessProgram(prg)
+  if path then
+    return path
+  end
+
+  return coroutine.create(function(DapCo)
+    vim.ui.input({ prompt = "Executable: ", default = vim.fn.getcwd() .. "/", completion = "file" }, function(input)
+      coroutine.resume(DapCo, (input and input ~= "") and input or dap.ABORT)
+    end)
+  end)
 end
 
 return M
